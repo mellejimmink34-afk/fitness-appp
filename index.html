@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitLife</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0b0b0b;
+  color: white;
+}
+
+/* TOP NAV */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  font-weight: bold;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 300px;
+  background: url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438") center/cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+/* SECTIONS */
+.container {
+  padding: 15px;
+}
+
+.card {
+  background: #151515;
+  padding: 15px;
+  border-radius: 15px;
+  margin-top: 10px;
+}
+
+/* BUTTONS */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #c8b6a6;
+  font-weight: bold;
+}
+
+/* ACCORDION */
+.section {
+  background: #1e1e1e;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.details {
+  display: none;
+  padding: 10px;
+  background: #111;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div>FITLIFE</div>
+  <div>MENU</div>
+</div>
+
+<div class="hero">
+  <div class="hero-overlay">
+    <h1>💪 Jouw Fitness Plan</h1>
+    <p id="todayText"></p>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3>🏋️ Vandaag training</h3>
+    <p id="workout"></p>
+  </div>
+
+  <div class="card">
+    <h3>🥗 Voeding</h3>
+    <p>Ontbijt: yoghurt + proteïne + fruit</p>
+    <p>Lunch: kip / ei / tonijn brood</p>
+    <p>Snack: banaan / shake</p>
+    <p>Avond: gezond (eiwit + groente)</p>
+  </div>
+
+  <div class="card">
+    <h3>⚡ Pre-workout</h3>
+    <p>banaan + koffie / yoghurt / shake</p>
+  </div>
+
+  <div class="card">
+    <h3>📋 Training details</h3>
+
+    <div class="section" onclick="toggle(this)">Chest</div>
+    <div class="details">
+      Smith bench press<br>
+      Chest press<br>
+      Incline bench press<br>
+      Pec deck
+    </div>
+
+    <div class="section" onclick="toggle(this)">Biceps</div>
+    <div class="details">
+      Curls<br>
+      Hammer curls<br>
+      Cable curls
+    </div>
+
+    <div class="section" onclick="toggle(this)">Buikspieren</div>
+    <div class="details">
+      Sit-ups<br>
+      Plank<br>
+      Mountain climbers<br>
+      Bicycle crunches
+    </div>
+
+    <div class="section" onclick="toggle(this)">Rug & Triceps</div>
+    <div class="details">
+      Lat pulldown<br>
+      Seated row<br>
+      Tricep pushdown
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const week = {
+  0: "Rust dag 😴",
+  1: "Maandag: Chest / Biceps / Buikspieren",
+  2: "Dinsdag: Kickboksen + Buikspieren",
+  3: "Woensdag: Rug / Triceps + Buikspieren",
+  4: "Donderdag: Kickboksen + Buikspieren",
+  5: "Vrijdag: Chest / Benen / Biceps",
+  6: "Zaterdag: Kickboksen of Rug / Triceps"
+};
+
+function setToday(){
+  let d = new Date().getDay();
+
+  document.getElementById("todayText").innerText =
+    new Date().toDateString();
+
+  document.getElementById("workout").innerText =
+    week[d];
+}
+
+function toggle(el){
+  let next = el.nextElementSibling;
+  next.style.display = next.style.display === "block" ? "none" : "block";
+}
+
+setToday();
+
+</script>
+
+</body>
+</html>
